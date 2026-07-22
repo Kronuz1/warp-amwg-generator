@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warp-amwg-generator"
+version = "0.1.0"
+description = "Генератор конфигураций Cloudflare WARP для WireGuard / AmneziaWG 2.0"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "WARP-AmWG Generator"}]
+dependencies = [
+    "requests>=2.31.0",
+    "pydantic>=2.5.0",
+    "pynacl>=1.5.0",
+    "click>=8.1.0",
+    "tomli_w>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "responses>=0.24.0",
+]
+
+[project.scripts]
+warp-gen = "src.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=src"
